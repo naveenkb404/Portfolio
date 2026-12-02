@@ -1,156 +1,153 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { profile } from "@/lib/data";
+import HeroAtelierVisual from "./hero-atelier-visual";
+import MagneticWrapper from "./ui/magnetic-button";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6 lg:pt-32"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
+      {/* Subtle architectural background */}
+      <div className="pointer-events-none absolute inset-0 atelier-grid opacity-60" />
+      <div className="pointer-events-none absolute inset-0 atelier-grain" />
+      <div className="pointer-events-none absolute -top-40 right-0 h-[420px] w-[420px] rounded-full bg-[var(--accent-cyan)]/[0.06] blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-[var(--accent-lime)]/[0.05] blur-[120px]" />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-2">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
+          {/* Status / Positioning Pill */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-sm text-emerald-300"
+            transition={{ duration: 0.5 }}
+            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-medium)] bg-[var(--bg-surface)]/80 px-4 py-2"
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Available for opportunities
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-lime)] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-lime)]" />
+            </span>
+            <span className="font-mono-tech text-xs tracking-wide text-[var(--text-secondary)]">
+              {profile.availability}
+            </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+          {/* Eyebrow */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="font-mono-tech mb-4 text-xs uppercase tracking-[0.28em] text-[var(--accent-cyan)] sm:text-sm"
           >
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-              Naveen.
+            {profile.role} • {profile.education}
+          </motion.p>
+
+          {/* Oversized Expressive Display Typography */}
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14 }}
+            className="font-display font-extrabold tracking-tight text-[var(--text-primary)]"
+            style={{
+              fontSize: "clamp(2.85rem, 7.2vw, 5.75rem)",
+              lineHeight: 0.96,
+            }}
+          >
+            Hi, I&apos;m{" "}
+            <span className="relative inline-block text-[var(--accent-lime)]">
+              {profile.name}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 left-0 h-1 w-full bg-[var(--accent-lime)]/40"
+              />
+            </span>
+            <span className="block text-[var(--text-muted)]">
+              Digital Atelier.
             </span>
           </motion.h1>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-5 text-2xl font-medium text-zinc-300 sm:text-3xl"
-          >
-            AI & Full-Stack Developer
-          </motion.h2>
-
+          {/* Statement */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-6 max-w-xl text-lg leading-8 text-zinc-400"
+            transition={{ duration: 0.65, delay: 0.24 }}
+            className="mt-7 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
           >
-            I build intelligent, practical software products that combine
-            artificial intelligence, data, and modern full-stack technologies
-            to solve real-world problems.
+            {profile.statement}
           </motion.p>
 
+          {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 flex flex-wrap gap-4"
+            transition={{ duration: 0.65, delay: 0.34 }}
+            className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <a
-              href="#projects"
-              className="group flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-medium text-black transition hover:scale-[1.02]"
-            >
-              View My Work
-              <ArrowUpRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </a>
+            <MagneticWrapper>
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2.5 rounded-xl bg-[var(--accent-lime)] px-6 py-3.5 text-sm font-semibold text-black transition-all hover:brightness-105"
+              >
+                Explore Projects
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+            </MagneticWrapper>
 
-            <a
-              href="#contact"
-              className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-medium text-white backdrop-blur transition hover:bg-white/10"
-            >
-              Let's Connect
-            </a>
+            <MagneticWrapper strength={0.2}>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-surface)]/80 px-6 py-3.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+              >
+                Contact Me
+              </a>
+            </MagneticWrapper>
           </motion.div>
 
+          {/* Technical quick-index */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="mt-8 flex gap-4"
+            transition={{ duration: 0.7, delay: 0.48 }}
+            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-6 font-mono-tech text-xs text-[var(--text-muted)]"
           >
-            <a
-              href="#"
-              aria-label="GitHub"
-              className="rounded-xl border border-white/10 bg-white/5 p-3 text-zinc-400 transition hover:text-white"
-            >
-              <Github size={20} />
-            </a>
-
-            <a
-              href="#"
-              aria-label="LinkedIn"
-              className="rounded-xl border border-white/10 bg-white/5 p-3 text-zinc-400 transition hover:text-white"
-            >
-              <Linkedin size={20} />
-            </a>
+            <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+              <Sparkles size={13} className="text-[var(--accent-lime)]" />
+              4 Featured Builds
+            </span>
+            <span>RepairVerse AI</span>
+            <span>CultiRoot</span>
+            <span>SchemyBase</span>
+            <span>PublicSpend AI</span>
           </motion.div>
         </div>
 
-        {/* AI visual */}
+        {/* Interactive Visual Centerpiece */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="relative hidden h-[500px] lg:block"
+          transition={{ duration: 0.75, delay: 0.2 }}
         >
-          <div className="absolute inset-10 rounded-full border border-white/10" />
-          <div className="absolute inset-20 rounded-full border border-cyan-400/10" />
-          <div className="absolute inset-32 rounded-full border border-emerald-400/10" />
-
-          <div className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-white/5 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl">
-            <div className="flex h-full items-center justify-center">
-              <span className="text-4xl font-bold text-white">AI</span>
-            </div>
-          </div>
-
-          {[
-            "top-12 left-1/2",
-            "bottom-16 right-16",
-            "top-1/2 left-8",
-            "right-8 top-24",
-            "bottom-20 left-24",
-          ].map((position, index) => (
-            <motion.div
-              key={position}
-              animate={{ y: [0, -12, 0] }}
-              transition={{
-                duration: 3 + index,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className={`absolute ${position} h-4 w-4 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50`}
-            />
-          ))}
+          <HeroAtelierVisual />
         </motion.div>
       </div>
 
+      {/* Scroll Indicator */}
       <motion.a
         href="#about"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-500"
-        aria-label="Scroll to about"
+        animate={{ y: [0, 7, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-[var(--text-muted)] transition hover:border-[var(--border-lime)] hover:text-[var(--text-primary)]"
       >
-        <ArrowDown size={22} />
+        <span>Scroll</span>
+        <ArrowDown size={13} />
       </motion.a>
     </section>
   );

@@ -1,65 +1,79 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Trophy, Rocket, Lightbulb } from "lucide-react";
+import { Lightbulb, Rocket, Trophy } from "lucide-react";
+import { achievements } from "@/lib/data";
+import SectionHeader from "./ui/section-header";
 
-const achievements = [
-  {
-    icon: Rocket,
-    title: "Real-World Product Building",
-    description:
-      "Developing multiple software products around practical problems in repair, government schemes, cultivation and public spending.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Hackathon Problem Solving",
-    description:
-      "Exploring hackathon problem statements and converting complex requirements into feasible software solutions.",
-  },
-  {
-    icon: Trophy,
-    title: "Continuous Technical Growth",
-    description:
-      "Continuously expanding skills across AI, full-stack development, databases and modern software engineering.",
-  },
-];
+const achievementIcons = [Rocket, Lightbulb, Trophy];
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="px-6 py-32">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-sm uppercase tracking-[0.3em] text-cyan-400">
-          Highlights
-        </p>
+    <section id="achievements" className="relative px-4 py-24 sm:px-6 sm:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          index="06"
+          eyebrow="Milestones & Highlights"
+          titleLead="Momentum built through"
+          titleMuted="execution."
+          description="Practical product building, hackathon problem solving, and steady full-stack engineering growth."
+          accent="lime"
+        />
 
-        <h2 className="mt-4 text-4xl font-bold text-white sm:text-5xl">
-          What I'm{" "}
-          <span className="text-zinc-500">working toward.</span>
-        </h2>
-
-        <div className="mt-16 grid gap-5 md:grid-cols-3">
-          {achievements.map((item, index) => {
-            const Icon = item.icon;
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {achievements.map((item, idx) => {
+            const Icon = achievementIcons[idx] ?? Trophy;
+            const isLime = item.accent === "lime";
 
             return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="rounded-3xl border border-white/10 bg-white/[0.03] p-8"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: idx * 0.08, duration: 0.5 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-charcoal)] p-7 transition-colors hover:border-[var(--border-medium)]"
               >
-                <Icon className="text-emerald-400" />
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-xs text-[var(--text-muted)]">
+                      {item.index} // {item.category}
+                    </span>
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                        isLime
+                          ? "border-[var(--border-lime)] bg-[var(--accent-lime-dim)] text-[var(--accent-lime)]"
+                          : "border-[var(--border-cyan)] bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)]"
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </div>
+                  </div>
 
-                <h3 className="mt-7 text-xl font-semibold text-white">
-                  {item.title}
-                </h3>
+                  <h3 className="mt-6 font-display text-2xl font-bold text-[var(--text-primary)]">
+                    {item.title}
+                  </h3>
 
-                <p className="mt-4 leading-7 text-zinc-500">
-                  {item.description}
-                </p>
-              </motion.div>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    Scope
+                  </span>
+                  <span
+                    className={`font-mono-tech text-xs font-medium ${
+                      isLime
+                        ? "text-[var(--accent-lime)]"
+                        : "text-[var(--accent-cyan)]"
+                    }`}
+                  >
+                    {item.scope}
+                  </span>
+                </div>
+              </motion.article>
             );
           })}
         </div>
